@@ -1,7 +1,7 @@
 ## Introduction
 
 
-<b>Discipline | <b>information technology
+<b>descipline| <b> information 
 :--|:--|
 <b> Lab | <b> virtual lab
 <b> Experiment|     <b> Wavelenght division  multiplexing and Demultiplexing design
@@ -10,11 +10,11 @@
 
 Fill a brief description of this experiment here
 
-<b>Name of Developer | <b> Fill the name of experiment owner here 
+<b>Name of Developer |  <b> Fill the name of experiment owner here 
 :--|:--|
-<b> REC banda | <b>  
-<b> adityknp89@gmail .com|     <b>  
-<b> Information technology |  
+<b> institute | REC Banda <b>  
+<b> Email| adityknp89@gmail .com    <b>  
+<b> Branch |Information technology <b> 
 
 ### Contributors List
 
