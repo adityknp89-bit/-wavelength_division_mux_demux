@@ -1,144 +1,66 @@
-<!DOCTYPE html>
-<html>
-<head>
-	
-    <link rel="stylesheet" href="./css/main.css">
-</head>
 
+
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WDM Virtual Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 <body>
 
-<header>
-    <h1>Optical Communication Virtual Lab: WDM & De-WDM Design</h1>
-    <span class="subtitle">Interactive Simulator v1.0</span>
-</header>
+    <!-- Top Header -->
+    <header class="navbar">
+        <div class="menu-icon">&#9776;</div>
+        <div class="logo-container">
+            <div class="logo-text">
+                <span class="virtual">Virtual</span>
+                <span class="labs">Labs</span>
+            </div>
+            <p class="tagline">An MoE Govt of India Initiative</p>
+        </div>
+    </header>
 
-<div class="tabs">
-    <button class="tab-btn active" onclick="openTab('theory', this)">1. Theory</button>
-    <button class="tab-btn" onclick="openTab('procedure', this)">2. Procedure</button>
-    <button class="tab-btn" onclick="openTab('simulator', this)">3. WDM Simulator</button>
-    <button class="tab-btn" onclick="openTab('quiz', this)">4. Self-Evaluation</button>
-</div>
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb">
+        <a href="#">Optical Communication</a> <span>&gt;</span>
+        <a href="#">Fiber Optics</a> <span>&gt;</span>
+        <a href="#">Experiments</a>
+    </nav>
 
-<div class="container">
-    <!-- THEORY TAB -->
-    <div id="theory" class="tab-content active">
-        <h2>Aim</h2>
-        <p>To design, simulate, and analyze a 3-Channel Wavelength Division Multiplexing (WDM) and Demultiplexing (De-WDM) optical communication system.</p>
+    <!-- Main Container -->
+    <div class="main-container">
         
-        <h2>Principle of Operation</h2>
-        <p><strong>Wavelength Division Multiplexing (WDM)</strong> is a fiber-optic transmission technique that enables the use of multiple light wavelengths (colors) to send data simultaneously over a single optical fiber.</p>
-        <ul>
-            <li><strong>Transmitters (Lasers):</strong> Generate distinct optical carrier wavelengths (&lambda;<sub>1</sub>, &lambda;<sub>2</sub>, &lambda;<sub>3</sub>) modulated with data signals.</li>
-            <li><strong>Multiplexer (MUX):</strong> Combines the separate optical wavelengths into a single composite light beam coupled into the optical fiber.</li>
-            <li><strong>Optical Fiber Channel:</strong> Transmits the combined signal over long distances, introducing attenuation (signal loss in dB/km).</li>
-            <li><strong>Demultiplexer (DEMUX):</strong> Uses optical filters or Arrayed Waveguide Gratings (AWG) to separate the composite signal back into individual wavelengths at the receiver end.</li>
-        </ul>
+        <!-- Left Sidebar Menu -->
+        <aside class="sidebar">
+            <ul>
+                <li><a href="#" class="active">Aim</a></li>
+                <li><a href="#">Theory</a></li>
+                <li><a href="#">Pretest</a></li>
+                <li><a href="#">Procedure</a></li>
+                <li><a href="#">Simulation</a></li>
+                <li><a href="#">Posttest</a></li>
+                <li><a href="#">References</a></li>
+                <li><a href="#">Feedback</a></li>
+            </ul>
+        </aside>
+
+        <!-- Right Content Area -->
+        <main class="content">
+            <h1 class="experiment-title">Wavelength Division Multiplexing (WDM)</h1>
+            <p class="experiment-text">
+                To Study and Analyze the Working Principle of Wavelength Division Multiplexing (WDM) System in Optical Fiber Communication.
+            </p>
+        </main>
+
     </div>
 
-    <!-- PROCEDURE TAB -->
-    <div id="procedure" class="tab-content">
-        <h2>Experimental Procedure</h2>
-        <ol>
-            <li>Navigate to the <strong>WDM Simulator</strong> tab.</li>
-            <li>Enable or disable individual laser transmitters (Channel 1, Channel 2, Channel 3) using the checkboxes.</li>
-            <li>Adjust the <strong>Input Power (dBm)</strong> for each channel to observe how signal amplitude changes across the system.</li>
-            <li>Modify the <strong>Fiber Length (km)</strong> slider to simulate optical attenuation (calculated at a standard loss of 0.2 dB/km at 1550 nm).</li>
-            <li>Observe the real-time animation of photons traveling through the MUX, single-mode fiber, and DEMUX, and verify the received power levels at the output detectors.</li>
-        </ol>
-    </div>
-
-    <!-- SIMULATOR TAB -->
-    <div id="simulator" class="tab-content">
-        <div class="sim-grid">
-            <!-- Control Panel -->
-            <div class="controls">
-                <h3 class="panel-title">Transmitter Controls</h3>
-                
-                <!-- Channel 1 -->
-                <div class="control-group">
-                    <div class="channel-header">
-                        <span><span class="color-dot ch1-dot"></span>Ch 1 (1550 nm)</span>
-                        <input type="checkbox" id="ch1-en" checked>
-                    </div>
-                    <label>Power: <span id="ch1-val">5</span> dBm</label>
-                    <input type="range" id="ch1-pwr" min="0" max="10" value="5" oninput="updateLabels()">
-                </div>
-
-                <!-- Channel 2 -->
-                <div class="control-group">
-                    <div class="channel-header">
-                        <span><span class="color-dot ch2-dot"></span>Ch 2 (1552 nm)</span>
-                        <input type="checkbox" id="ch2-en" checked>
-                    </div>
-                    <label>Power: <span id="ch2-val">5</span> dBm</label>
-                    <input type="range" id="ch2-pwr" min="0" max="10" value="5" oninput="updateLabels()">
-                </div>
-
-                <!-- Channel 3 -->
-                <div class="control-group">
-                    <div class="channel-header">
-                        <span><span class="color-dot ch3-dot"></span>Ch 3 (1554 nm)</span>
-                        <input type="checkbox" id="ch3-en" checked>
-                    </div>
-                    <label>Power: <span id="ch3-val">5</span> dBm</label>
-                    <input type="range" id="ch3-pwr" min="0" max="10" value="5" oninput="updateLabels()">
-                </div>
-
-                <!-- Fiber Settings -->
-                <div class="control-group">
-                    <div class="channel-header">
-                        <span>Optical Fiber Channel</span>
-                    </div>
-                    <label>Fiber Length: <span id="len-val">20</span> km</label>
-                    <input type="range" id="fiber-len" min="5" max="100" value="20" oninput="updateLabels()">
-                    <small class="fiber-note">Attenuation: 0.2 dB/km | Insertion Loss: 1.5 dB</small>
-                </div>
-            </div>
-
-            <!-- Visualization Canvas & Metrics -->
-            <div>
-                <canvas id="wdmCanvas" width="800" height="480"></canvas>
-                <div class="metrics-bar">
-                    <div class="metric-card">
-                        <div class="metric-label">Ch 1 Output Power</div>
-                        <div class="metric-val" id="out1">-0.5 dBm</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-label">Ch 2 Output Power</div>
-                        <div class="metric-val" id="out2">-0.5 dBm</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-label">Ch 3 Output Power</div>
-                        <div class="metric-val" id="out3">-0.5 dBm</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- QUIZ TAB -->
-    <div id="quiz" class="tab-content">
-        <h2>Post-Lab Quiz</h2>
-        <div class="quiz-q">
-            <p><strong>1. What is the primary function of the DEMUX in a WDM system?</strong></p>
-            <label><input type="radio" name="q1" value="a"> Amplify the optical signal</label>
-            <label><input type="radio" name="q1" value="b"> Separate combined wavelengths into individual channels</label>
-            <label><input type="radio" name="q1" value="c"> Convert electrical signals into laser light</label>
-        </div>
-        <div class="quiz-q">
-            <p><strong>2. Which operating window is most commonly used for long-haul DWDM systems due to lowest fiber attenuation?</strong></p>
-            <label><input type="radio" name="q2" value="a"> 850 nm</label>
-            <label><input type="radio" name="q2" value="b"> 1310 nm</label>
-            <label><input type="radio" name="q2" value="c"> 1550 nm (C-Band)</label>
-        </div>
-        <button class="btn-submit" onclick="checkQuiz()">Submit Answers</button>
-        <p id="quiz-result"></p>
-    </div>
-</div>
-
-<script src="./js/main.js"></script>
 </body>
 </html>
+                
+                
 
 		
 
