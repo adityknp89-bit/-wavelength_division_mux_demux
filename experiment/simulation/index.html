@@ -1,69 +1,523 @@
 
-
-    
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WDM Virtual Lab</title>
-    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Top Header -->
-    <header class="navbar">
-        <div class="menu-icon">&#9776;</div>
-        <div class="logo-container">
-            <div class="logo-text">
-                <span class="virtual">Virtual</span>
-                <span class="labs">Labs</span>
-            </div>
-            <p class="tagline">An MoE Govt of India Initiative</p>
+<header class="topbar">
+    <button id="menuToggle" class="menu-toggle">☰</button>
+    <div class="logo">
+        <span>⚗</span>
+        <div>Virtual <b>Labs</b>
+            <small>An MoE Govt. of India Initiative</small>
         </div>
-    </header>
-
-    <!-- Breadcrumb Navigation -->
-    <nav class="breadcrumb">
-        <a href="#">Optical Communication</a> <span>&gt;</span>
-        <a href="#">Fiber Optics</a> <span>&gt;</span>
-        <a href="#">Experiments</a>
-    </nav>
-
-    <!-- Main Container -->
-    <div class="main-container">
-        
-        <!-- Left Sidebar Menu -->
-        <aside class="sidebar">
-            <ul>
-                <li><a href="#" class="active">Aim</a></li>
-                <li><a href="#">Theory</a></li>
-                <li><a href="#">Pretest</a></li>
-                <li><a href="#">Procedure</a></li>
-                <li><a href="#">Simulation</a></li>
-                <li><a href="#">Posttest</a></li>
-                <li><a href="#">References</a></li>
-                <li><a href="#">Feedback</a></li>
-            </ul>
-        </aside>
-
-        <!-- Right Content Area -->
-        <main class="content">
-            <h1 class="experiment-title">Wavelength Division Multiplexing (WDM)</h1>
-            <p class="experiment-text">
-                To Study and Analyze the Working Principle of Wavelength Division Multiplexing (WDM) System in Optical Fiber Communication.
-            </p>
-        </main>
-
     </div>
-      <script src="./js/main.js"></script>
+    <div class="top-label">OPTICAL COMMUNICATION LAB</div>
+</header>
 
+<div class="orange-line"></div>
+
+<div class="breadcrumb">
+    Engineering & Technology › Optical Communication › Experiments
+</div>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+    <h3>EXPERIMENT MENU</h3>
+    <button class="nav-link active" data-page="aim">Aim</button>
+    <button class="nav-link" data-page="theory">Theory</button>
+    <button class="nav-link" data-page="pretest">Pretest</button>
+    <button class="nav-link" data-page="procedure">Procedure</button>
+    <button class="nav-link" data-page="simulation">Simulation</button>
+    <button class="nav-link" data-page="posttest">Posttest</button>
+    <button class="nav-link" data-page="references">References</button>
+    <button class="nav-link" data-page="feedback">Feedback</button>
+    <p class="sidebar-note">● Virtual Experiment</p>
+</aside>
+
+<main class="main-content">
+
+<!-- AIM -->
+<section class="page active" id="aim">
+    <h1>Wavelength Division Multiplexing and Demultiplexing</h1>
+    <hr>
+    <h2>Aim</h2>
+    <p class="lead">
+        To study the principle and operation of Wavelength Division
+        Multiplexing (WDM) and Demultiplexing (DEMUX), and to observe
+        how multiple optical signals of different wavelengths are
+        combined, transmitted through a single optical fiber and
+        separated at the receiving end.
+    </p>
+
+    <h2>Learning Objectives</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>01. Understand WDM</h3>
+            <p>Learn how multiple optical channels use different wavelengths in one fiber.</p>
+        </div>
+        <div class="card">
+            <h3>02. Study MUX</h3>
+            <p>Understand how different optical signals are combined.</p>
+        </div>
+        <div class="card">
+            <h3>03. Study DEMUX</h3>
+            <p>Understand how combined signals are separated.</p>
+        </div>
+        <div class="card">
+            <h3>04. Observe Transmission</h3>
+            <p>Visualize optical signals travelling through a common fiber.</p>
+        </div>
+    </div>
+
+    <div class="info">
+        <b>Before You Begin</b>
+        <p>Read the theory, complete the pretest, follow the experiment procedure and perform the simulation.</p>
+    </div>
+    <button class="primary-btn" data-goto="theory">Start Learning →</button>
+</section>
+
+<!-- THEORY -->
+<section class="page" id="theory">
+    <h1>Theory</h1>
+    <hr>
+
+    <h2>1. Introduction</h2>
+    <p>
+        Wavelength Division Multiplexing (WDM) is an optical fiber
+        communication technique that allows multiple optical signals
+        of different wavelengths to travel simultaneously through a
+        single optical fiber.
+    </p>
+    <p>
+        Each wavelength acts as an independent communication channel.
+        WDM increases the data carrying capacity of an optical fiber
+        without requiring separate fibers for every signal.
+    </p>
+    <p>
+        At the transmitter end, a Multiplexer (MUX) combines different
+        wavelength signals into one optical signal. At the receiver
+        end, a Demultiplexer (DEMUX) separates the combined signal into
+        its original wavelength channels.
+    </p>
+
+    <h2>2. Basic Principle of WDM</h2>
+    <p>
+        The basic principle of WDM is based on the transmission of
+        multiple optical signals using different wavelengths of light
+        through the same optical fiber.
+    </p>
+    <p>
+        Each optical source generates light at a specific wavelength.
+        These wavelengths are combined by the MUX. The combined signal
+        travels through the optical fiber and is separated by the
+        DEMUX at the receiving end.
+    </p>
+
+    <div class="theory-flow">
+        <div>λ1<br>1550 nm</div>
+        <div>λ2<br>1552 nm</div>
+        <div>λ3<br>1554 nm</div>
+        <span>→</span>
+        <strong>MUX</strong>
+        <span>→</span>
+        <strong>OPTICAL FIBER</strong>
+        <span>→</span>
+        <strong>DEMUX</strong>
+        <span>→</span>
+        <div>Separate<br>Outputs</div>
+    </div>
+
+    <h2>3. What is Wavelength?</h2>
+    <p>
+        Wavelength is the distance between two consecutive identical
+        points of a wave, such as two successive peaks. It is
+        represented by the Greek letter lambda (λ).
+    </p>
+    <p>
+        In optical communication, wavelength is generally measured
+        in nanometres (nm). One nanometre is equal to 10⁻⁹ metres.
+        Different wavelengths represent different optical channels.
+    </p>
+
+    <h2>4. Main Components of WDM</h2>
+
+    <h3>1. Optical Transmitter</h3>
+    <p>
+        An optical transmitter generates an optical signal at a
+        particular wavelength. Different transmitters can generate
+        signals at different wavelengths.
+    </p>
+
+    <h3>2. Multiplexer (MUX)</h3>
+    <p>
+        A multiplexer combines multiple optical signals of different
+        wavelengths into a single composite optical signal.
+    </p>
+
+    <h3>3. Optical Fiber</h3>
+    <p>
+        Optical fiber is the transmission medium. It carries the
+        combined optical signals from the transmitter to the receiver.
+    </p>
+
+    <h3>4. Demultiplexer (DEMUX)</h3>
+    <p>
+        A demultiplexer separates the combined optical signal into
+        individual wavelength channels.
+    </p>
+
+    <h3>5. Optical Receiver</h3>
+    <p>
+        Optical receivers detect the separated optical signals and
+        convert them into electrical signals for further processing.
+    </p>
+
+    <h2>5. Working of WDM System</h2>
+    <ol>
+        <li>Different optical transmitters generate signals at different wavelengths.</li>
+        <li>The MUX combines all active wavelength channels.</li>
+        <li>The combined optical signal travels through a single optical fiber.</li>
+        <li>The DEMUX receives the combined signal.</li>
+        <li>The DEMUX separates the signal into individual wavelength channels.</li>
+        <li>Optical receivers detect the separated signals.</li>
+    </ol>
+
+    <h2>6. Types of WDM</h2>
+    <h3>Coarse Wavelength Division Multiplexing (CWDM)</h3>
+    <p>
+        CWDM uses wider spacing between wavelength channels.
+        It is suitable for communication systems requiring a
+        moderate number of optical channels.
+    </p>
+
+    <h3>Dense Wavelength Division Multiplexing (DWDM)</h3>
+    <p>
+        DWDM uses closely spaced wavelength channels. It supports
+        a large number of channels and provides high transmission
+        capacity. It is commonly used in long-distance optical
+        communication networks.
+    </p>
+
+    <h2>7. Advantages of WDM</h2>
+    <ul>
+        <li>Increases the capacity of optical fiber.</li>
+        <li>Allows multiple signals to travel through one fiber.</li>
+        <li>Improves bandwidth utilization.</li>
+        <li>Reduces the need for additional optical fiber cables.</li>
+        <li>Supports high-speed communication.</li>
+        <li>Provides scalability in optical networks.</li>
+    </ul>
+
+    <h2>8. Limitations of WDM</h2>
+    <ul>
+        <li>Requires accurate wavelength control.</li>
+        <li>Optical components can be expensive.</li>
+        <li>Signal attenuation and dispersion may affect transmission.</li>
+        <li>Channel interference must be controlled.</li>
+    </ul>
+
+    <h2>9. Applications of WDM</h2>
+    <ul>
+        <li>Internet backbone networks.</li>
+        <li>Telecommunication systems.</li>
+        <li>High-speed data transmission.</li>
+        <li>Data centre interconnections.</li>
+        <li>Cable television networks.</li>
+    </ul>
+
+    <div class="info">
+        <b>Important Note</b>
+        <p>
+            The simulation uses different colours to identify the
+            channels. The example wavelengths 1550 nm, 1552 nm and
+            1554 nm are infrared wavelengths and are not visible
+            colours. The colours displayed are only visual indicators.
+        </p>
+    </div>
+</section>
+
+<!-- PRETEST -->
+<section class="page" id="pretest">
+    <h1>Pretest</h1>
+    <hr>
+    <p class="lead">Answer all 10 multiple-choice questions before performing the experiment.</p>
+    <div id="pretestQuestions"></div>
+    <button class="primary-btn" id="submitPretest">Submit Answers</button>
+    <button class="secondary-btn" id="resetPretest">Reset</button>
+    <h3 id="pretestResult" class="result"></h3>
+</section>
+
+<!-- PROCEDURE -->
+<section class="page" id="procedure">
+    <h1>Experiment Procedure</h1>
+    <hr>
+    <p class="lead">Follow these steps to perform the WDM and DEMUX experiment.</p>
+
+    <div class="step">
+        <span>STEP 01</span>
+        <h3>Open the Virtual Lab</h3>
+        <p>Open the Wavelength Division Multiplexing and Demultiplexing experiment and navigate to the Simulation section.</p>
+    </div>
+
+    <div class="step">
+        <span>STEP 02</span>
+        <h3>Identify the Optical Sources</h3>
+        <p>Observe the three optical transmitters. Each transmitter represents a different wavelength channel.</p>
+        <ul>
+            <li>Channel 1: λ1 = 1550 nm</li>
+            <li>Channel 2: λ2 = 1552 nm</li>
+            <li>Channel 3: λ3 = 1554 nm</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <span>STEP 03</span>
+        <h3>Switch ON the Sources</h3>
+        <p>Turn ON the required optical source switches. Observe the corresponding transmitter indicators and input signal lines.</p>
+    </div>
+
+    <div class="step">
+        <span>STEP 04</span>
+        <h3>Observe the MUX</h3>
+        <p>Identify the optical multiplexer. It combines the selected wavelength channels into one composite optical signal.</p>
+    </div>
+
+    <div class="step">
+        <span>STEP 05</span>
+        <h3>Perform Multiplexing</h3>
+        <p>Click the Combine Using MUX button. Observe the selected signals joining the common optical fiber path.</p>
+    </div>
+
+    <div class="step">
+        <span>STEP 06</span>
+        <h3>Observe Optical Fiber Transmission</h3>
+        <p>Observe the animated signal travelling through the optical fiber. All selected wavelength channels share the same fiber.</p>
+    </div>
+
+    <div class="step">
+        <span>STEP 07</span>
+        <h3>Perform Demultiplexing</h3>
+        <p>Click the Separate Using DEMUX button. The combined optical signal is separated into individual wavelength channels.</p>
+    </div>
+
+    <div class="step">
+        <span>STEP 08</span>
+        <h3>Observe Receiver Outputs</h3>
+        <p>Check the receiver indicators. The active input wavelength channels should appear at their corresponding output receivers.</p>
+    </div>
+
+    <div class="step">
+        <span>STEP 09</span>
+        <h3>Repeat and Reset</h3>
+        <p>Try different combinations of active channels using the ON/OFF switches. Click Reset Experiment to restore the initial state.</p>
+    </div>
+
+    <h2>Observation</h2>
+    <p>
+        The selected optical wavelength channels are combined by the
+        MUX, transmitted through a common optical fiber and separated
+        by the DEMUX. The recovered output channels correspond to
+        the active input channels.
+    </p>
+
+    <h2>Result</h2>
+    <p>
+        The working principle of Wavelength Division Multiplexing
+        and Demultiplexing was studied and demonstrated successfully
+        using the virtual laboratory simulation.
+    </p>
+</section>
+
+<!-- SIMULATION -->
+<section class="page" id="simulation">
+    <h1>WDM Interactive Simulation</h1>
+    <hr>
+    <p class="lead">
+        Switch ON the optical sources, combine the signals using MUX
+        and separate them using DEMUX.
+    </p>
+
+    <div class="simulation-toolbar">
+        <span class="live-dot"></span> VIRTUAL EXPERIMENT
+        <button id="selectAll">Select All</button>
+        <button id="clearAll">Clear All</button>
+        <button id="resetSimulation">Reset Experiment</button>
+    </div>
+
+    <div class="sim-panel">
+        <h2>1. Optical Transmitter Sources</h2>
+        <div class="source-grid">
+            <div class="source-card">
+                <div class="laser red">●</div>
+                <h3>Channel 1</h3>
+                <p>1550 nm</p>
+                <label><input type="checkbox" class="channel-toggle" checked> ON / OFF</label>
+            </div>
+            <div class="source-card">
+                <div class="laser green">●</div>
+                <h3>Channel 2</h3>
+                <p>1552 nm</p>
+                <label><input type="checkbox" class="channel-toggle" checked> ON / OFF</label>
+            </div>
+            <div class="source-card">
+                <div class="laser blue">●</div>
+                <h3>Channel 3</h3>
+                <p>1554 nm</p>
+                <label><input type="checkbox" class="channel-toggle" checked> ON / OFF</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="sim-panel">
+        <h2>2. Optical Transmission System</h2>
+
+        <div class="transmission">
+            <div class="transmitter-block">
+                <h3>TRANSMITTER</h3>
+                <div class="input-lines">
+                    <i></i><i></i><i></i>
+                </div>
+            </div>
+
+            <div class="mux-block">
+                <div class="device-icon">MUX</div>
+                <p>Multiplexer</p>
+            </div>
+
+            <div class="fiber-track">
+                <div class="fiber-label">SINGLE OPTICAL FIBER</div>
+                <div class="fiber-core"></div>
+                <div class="fiber-wave"></div>
+            </div>
+
+            <div class="demux-block">
+                <div class="device-icon">DEMUX</div>
+                <p>Demultiplexer</p>
+            </div>
+
+            <div class="receiver-block">
+                <h3>RECEIVER</h3>
+                <div class="output-lines">
+                    <i></i><i></i><i></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="primary-btn" id="muxButton">Combine Using MUX →</button>
+            <button class="primary-btn" id="demuxButton" disabled>Separate Using DEMUX →</button>
+        </div>
+    </div>
+
+    <div class="sim-panel">
+        <h2>3. Receiver Output Monitor</h2>
+        <div class="receiver-grid">
+            <div class="receiver-card">
+                <h3>Receiver 1</h3>
+                <p>1550 nm</p>
+                <span class="receiver-state">WAITING</span>
+                <div class="receiver-lamp"></div>
+            </div>
+            <div class="receiver-card">
+                <h3>Receiver 2</h3>
+                <p>1552 nm</p>
+                <span class="receiver-state">WAITING</span>
+                <div class="receiver-lamp"></div>
+            </div>
+            <div class="receiver-card">
+                <h3>Receiver 3</h3>
+                <p>1554 nm</p>
+                <span class="receiver-state">WAITING</span>
+                <div class="receiver-lamp"></div>
+            </div>
+        </div>
+        <h3 id="outputCount">0 / 3 channels recovered</h3>
+    </div>
+
+    <div class="status-panel" id="statusPanel">
+        <h3 id="statusTitle">System Ready</h3>
+        <p id="statusMessage">Select optical sources to begin.</p>
+    </div>
+
+    <div class="sim-panel">
+        <h2>4. Experiment Observation</h2>
+        <p id="observationText">Select the optical sources and start the experiment.</p>
+    </div>
+
+    <div class="sim-panel">
+        <div class="log-heading">
+            <h2>5. Activity Log</h2>
+            <button class="secondary-btn" id="clearLog">Clear Log</button>
+        </div>
+        <ul id="activityLog">
+            <li>Experiment initialized.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- POSTTEST -->
+<section class="page" id="posttest">
+    <h1>Posttest</h1>
+    <hr>
+    <p class="lead">Answer these 10 questions after completing the simulation.</p>
+    <div id="posttestQuestions"></div>
+    <button class="primary-btn" id="submitPosttest">Submit Answers</button>
+    <button class="secondary-btn" id="resetPosttest">Reset</button>
+    <h3 id="posttestResult" class="result"></h3>
+</section>
+
+<!-- REFERENCES -->
+<section class="page" id="references">
+    <h1>References</h1>
+    <hr>
+    <h2>Books</h2>
+    <ol>
+        <li>Gerd Keiser, Optical Fiber Communications.</li>
+        <li>John M. Senior, Optical Fiber Communications: Principles and Practice.</li>
+        <li>Govind P. Agrawal, Fiber-Optic Communication Systems.</li>
+    </ol>
+    <h2>Online Learning Resources</h2>
+    <ul>
+        <li><a href="https://vlab.co.in/" target="_blank">Virtual Labs – Government of India</a></li>
+        <li><a href="https://www.itu.int/" target="_blank">International Telecommunication Union</a></li>
+    </ul>
+</section>
+
+<!-- FEEDBACK -->
+<section class="page" id="feedback">
+    <h1>Feedback</h1>
+    <hr>
+    <p class="lead">Please share your experience with this virtual experiment.</p>
+
+    <form id="feedbackForm">
+        <label for="rating">Rate this experiment</label>
+        <select id="rating" required>
+            <option value="">Select rating</option>
+            <option value="Excellent">Excellent</option>
+            <option value="Very Good">Very Good</option>
+            <option value="Good">Good</option>
+            <option value="Average">Average</option>
+        </select>
+
+        <label for="feedbackText">Your Feedback</label>
+        <textarea id="feedbackText" rows="5" required
+        placeholder="Write your feedback here..."></textarea>
+
+        <button class="primary-btn" type="submit">Submit Feedback</button>
+    </form>
+    <p id="feedbackResult" class="result"></p>
+</section>
+
+</main>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
-                
-                
-
-		
-
-	
-    
