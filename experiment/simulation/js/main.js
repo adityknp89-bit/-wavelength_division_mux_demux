@@ -1,341 +1,848 @@
-// data of all section
-const labContent = {
-    aim: {
-        title: "Wavelength Division Multiplexing (WDM)",
-        body: `<p class="experiment-text">To Study and Analyze the Working Principle of Wavelength Division Multiplexing (WDM) System in Optical Fiber Communication.</p>`
-    },
-    theory: {
-        title: "Theory",
-        body: `
-            <p class="experiment-text">
-                <strong>Wavelength Division Multiplexing (WDM)</strong> is a fiber-optic transmission technique that enables the use of multiple light wavelengths (colors) to send data over the same optical fiber medium simultaneously.
-            </p><br>
-            <ul style="margin-left: 20px; line-height: 1.8;">
-                <li><strong>Multiplexer (MUX):</strong> Combines multiple optical signals of different wavelengths into a single fiber at the transmitter end.</li>
-                <li><strong>Optical Fiber:</strong> Carries the combined multi-wavelength light signal over long distances with minimal loss.</li>
-                <li><strong>Demultiplexer (DEMUX):</strong> Separates the combined signal back into individual wavelengths at the receiver end.</li>
-            </ul>
-        `
-    },
-   
-pretest: {
-    title: "Pretest",
-    body: `
-        <p class="experiment-text"><strong>Q1. What does WDM stand for?</strong></p>
-        <p>
-            <input type="radio" name="q1" value="a"> Wave Division Modulation<br>
-            <input type="radio" name="q1" value="b"> Wavelength Division Multiplexing<br>
-            <input type="radio" name="q1" value="c"> Wireless Data Multiplexing
-        </p>
 
-        <p class="experiment-text"><strong>Q2. What is the main purpose of WDM?</strong></p>
-        <p>
-            <input type="radio" name="q2" value="a"> To increase signal noise<br>
-            <input type="radio" name="q2" value="b"> To transmit multiple optical signals through a single fibre<br>
-            <input type="radio" name="q2" value="c"> To convert light into sound
-        </p>
+/* =====================================
+   1. SIDEBAR NAVIGATION
+===================================== */
 
-        <p class="experiment-text"><strong>Q3. Which medium is used in WDM communication?</strong></p>
-        <p>
-            <input type="radio" name="q3" value="a"> Optical fibre<br>
-            <input type="radio" name="q3" value="b"> Copper wire<br>
-            <input type="radio" name="q3" value="c"> Coaxial cable
-        </p>
+const navLinks = document.querySelectorAll(".nav-link");
+const pages = document.querySelectorAll(".page");
 
-        <p class="experiment-text"><strong>Q4. What is multiplexing?</strong></p>
-        <p>
-            <input type="radio" name="q4" value="a"> Separating signals<br>
-            <input type="radio" name="q4" value="b"> Combining multiple signals into one transmission medium<br>
-            <input type="radio" name="q4" value="c"> Removing signals
-        </p>
+function showPage(pageId) {
+    pages.forEach(page => {
+        page.classList.remove("active");
+    });
 
-        <p class="experiment-text"><strong>Q5. Which property of light is used in WDM?</strong></p>
-        <p>
-            <input type="radio" name="q5" value="a"> Wavelength<br>
-            <input type="radio" name="q5" value="b"> Temperature<br>
-            <input type="radio" name="q5" value="c"> Pressure
-        </p>
+    navLinks.forEach(link => {
+        link.classList.remove("active");
+    });
 
-        <p class="experiment-text"><strong>Q6. What is the function of a multiplexer?</strong></p>
-        <p>
-            <input type="radio" name="q6" value="a"> Separate optical signals<br>
-            <input type="radio" name="q6" value="b"> Combine different wavelengths<br>
-            <input type="radio" name="q6" value="c"> Generate electrical power
-        </p>
+    const selectedPage = document.getElementById(pageId);
+    const selectedLink = document.querySelector(
+        `.nav-link[data-page="${pageId}"]`
+    );
 
-        <p class="experiment-text"><strong>Q7. What is the function of a demultiplexer?</strong></p>
-        <p>
-            <input type="radio" name="q7" value="a"> Combine signals<br>
-            <input type="radio" name="q7" value="b"> Separate different wavelengths<br>
-            <input type="radio" name="q7" value="c"> Increase cable length
-        </p>
-
-        <p class="experiment-text"><strong>Q8. Which device generates optical signals?</strong></p>
-        <p>
-            <input type="radio" name="q8" value="a"> LED or Laser diode<br>
-            <input type="radio" name="q8" value="b"> Speaker<br>
-            <input type="radio" name="q8" value="c"> Microphone
-        </p>
-
-        <p class="experiment-text"><strong>Q9. What does DWDM stand for?</strong></p>
-        <p>
-            <input type="radio" name="q9" value="a"> Digital Wave Division Modulation<br>
-            <input type="radio" name="q9" value="b"> Dense Wavelength Division Multiplexing<br>
-            <input type="radio" name="q9" value="c"> Direct Wireless Data Multiplexing
-        </p>
-
-        <p class="experiment-text"><strong>Q10. Which is an important advantage of WDM?</strong></p>
-        <p>
-            <input type="radio" name="q10" value="a"> Reduced data capacity<br>
-            <input type="radio" name="q10" value="b"> Increased transmission capacity<br>
-            <input type="radio" name="q10" value="c"> Increased signal distortion
-        </p>
-
-        <button onclick="checkPretest()"
-        style="padding: 8px 16px; background: #2c4f6e;
-        color: white; border: none; border-radius: 4px;">
-        Submit Answer
-        </button>
-
-        <p id="pretest-result" style="margin-top: 15px; font-weight: bold;"></p>
-    `
-},
-
-  
-procedure: {
-    title: "Procedure",
-    body: `
-        <ol style="margin-left: 20px; line-height: 1.8;">
-            <li>Navigate to the <strong>Simulation</strong> tab from the left sidebar.</li>
-
-            <li>Observe the WDM system setup, including laser sources, MUX, optical fibre, DEMUX, and receiver section.</li>
-
-            <li>Turn ON one or more laser sources (<strong>&lambda;1 = 1550 nm</strong>, <strong>&lambda;2 = 1552 nm</strong>, <strong>&lambda;3 = 1554 nm</strong>).</li>
-
-            <li>Select different combinations of laser sources to generate optical signals at different wavelengths.</li>
-
-            <li>Observe the output of each active laser source and note its corresponding wavelength.</li>
-
-            <li>Observe how the <strong>MUX</strong> combines all active wavelengths into a single optical fibre channel.</li>
-
-            <li>Monitor the transmission of combined optical signals through the optical fibre.</li>
-
-            <li>Check the output at the <strong>DEMUX</strong> receiver end to verify successful separation of different wavelengths.</li>
-
-            <li>Observe the individual output channels and compare them with their corresponding input wavelengths.</li>
-
-            <li>Repeat the simulation by turning ON and OFF different laser sources and observe the changes in the output.</li>
-
-            <li>Record the observations and verify that multiple optical signals can be transmitted through a single optical fibre using WDM technology.</li>
-        </ol>
-    `
-},
-
-    simulation: {
-        title: "WDM System Simulation",
-        body: `
-            <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; background: #f9f9f9;">
-                <p style="margin-bottom: 15px;"><strong>Select Input Laser Wavelengths (Transmitter):</strong></p>
-                
-                <label style="margin-right: 15px; color: red; font-weight: bold;">
-                    <input type="checkbox" id="ch1" onchange="updateSimulation()" checked> &lambda;1 (1550 nm - Red)
-                </label>
-                <label style="margin-right: 15px; color: green; font-weight: bold;">
-                    <input type="checkbox" id="ch2" onchange="updateSimulation()"> &lambda;2 (1552 nm - Green)
-                </label>
-                <label style="color: blue; font-weight: bold;">
-                    <input type="checkbox" id="ch3" onchange="updateSimulation()"> &lambda;3 (1554 nm - Blue)
-                </label>
-
-                <!-- Visual Block Diagram -->
-                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 30px; text-align: center;">
-                    <div style="padding: 15px; background: #2c4f6e; color: white; border-radius: 5px; width: 110px;">
-                        <strong>MUX</strong><br><small>(Combiner)</small>
-                    </div>
-                    
-                    <div id="fiber-channel" style="flex: 1; height: 12px; background: red; margin: 0 10px; border-radius: 6px; transition: 0.3s;"></div>
-                    
-                    <div style="padding: 15px; background: #2c4f6e; color: white; border-radius: 5px; width: 110px;">
-                        <strong>DEMUX</strong><br><small>(Splitter)</small>
-                    </div>
-                </div>
-
-                <div id="sim-status" style="margin-top: 25px; padding: 12px; background: #eef6fa; border-left: 4px solid #2b7a9b;">
-                    Active Channel in Fiber: <strong>&lambda;1 (1550 nm)</strong> | Bandwidth Utilization: <strong>33.3%</strong>
-                </div>
-            </div>
-        `
-    },
-  
-posttest: {
-    title: "Posttest",
-    body: `
-        <p class="experiment-text"><strong>Q1. What is the main function of an Optical Add-Drop Multiplexer (OADM)?</strong></p>
-        <p>
-            <input type="radio" name="pq1" value="a"> To generate optical signals<br>
-            <input type="radio" name="pq1" value="b"> To add or remove selected wavelengths<br>
-            <input type="radio" name="pq1" value="c"> To convert light into sound
-        </p>
-
-        <p class="experiment-text"><strong>Q2. What is the difference between CWDM and DWDM?</strong></p>
-        <p>
-            <input type="radio" name="pq2" value="a"> They use different fibres<br>
-            <input type="radio" name="pq2" value="b"> They differ mainly in wavelength channel spacing<br>
-            <input type="radio" name="pq2" value="c"> They use electrical signals only
-        </p>
-
-        <p class="experiment-text"><strong>Q3. Which component combines multiple optical wavelengths?</strong></p>
-        <p>
-            <input type="radio" name="pq3" value="a"> Optical Multiplexer<br>
-            <input type="radio" name="pq3" value="b"> Photodetector<br>
-            <input type="radio" name="pq3" value="c"> Optical Receiver
-        </p>
-
-        <p class="experiment-text"><strong>Q4. What is the function of an optical demultiplexer?</strong></p>
-        <p>
-            <input type="radio" name="pq4" value="a"> Combine different wavelengths<br>
-            <input type="radio" name="pq4" value="b"> Separate different wavelengths<br>
-            <input type="radio" name="pq4" value="c"> Generate optical power
-        </p>
-
-        <p class="experiment-text"><strong>Q5. Which wavelength region is widely used in optical fibre communication?</strong></p>
-        <p>
-            <input type="radio" name="pq5" value="a"> 1310 nm and 1550 nm<br>
-            <input type="radio" name="pq5" value="b"> 100 nm and 200 nm<br>
-            <input type="radio" name="pq5" value="c"> 500 nm and 600 nm
-        </p>
-
-        <p class="experiment-text"><strong>Q6. What is the main advantage of DWDM?</strong></p>
-        <p>
-            <input type="radio" name="pq6" value="a"> Lower transmission capacity<br>
-            <input type="radio" name="pq6" value="b"> Higher data transmission capacity<br>
-            <input type="radio" name="pq6" value="c"> No need for optical fibre
-        </p>
-
-        <p class="experiment-text"><strong>Q7. Which device converts an optical signal into an electrical signal?</strong></p>
-        <p>
-            <input type="radio" name="pq7" value="a"> Multiplexer<br>
-            <input type="radio" name="pq7" value="b"> Photodetector<br>
-            <input type="radio" name="pq7" value="c"> Optical Filter
-        </p>
-
-        <p class="experiment-text"><strong>Q8. What is the role of optical filters in WDM?</strong></p>
-        <p>
-            <input type="radio" name="pq8" value="a"> Select or separate specific wavelengths<br>
-            <input type="radio" name="pq8" value="b"> Increase cable resistance<br>
-            <input type="radio" name="pq8" value="c"> Generate electrical signals
-        </p>
-
-        <p class="experiment-text"><strong>Q9. Which of the following is an application of WDM?</strong></p>
-        <p>
-            <input type="radio" name="pq9" value="a"> Optical fibre communication networks<br>
-            <input type="radio" name="pq9" value="b"> Battery charging<br>
-            <input type="radio" name="pq9" value="c"> Audio recording
-        </p>
-
-        <p class="experiment-text"><strong>Q10. What happens when multiple wavelengths are combined in a WDM system?</strong></p>
-        <p>
-            <input type="radio" name="pq10" value="a"> They travel through a single optical fibre<br>
-            <input type="radio" name="pq10" value="b"> They are converted into sound<br>
-            <input type="radio" name="pq10" value="c"> They stop transmitting
-        </p>
-
-        <button onclick="checkPosttest()"
-        style="padding: 8px 16px; background: #2c4f6e;
-        color: white; border: none; border-radius: 4px; cursor: pointer;">
-        Submit Answer
-        </button>
-
-        <p id="posttest-result"
-        style="margin-top: 15px; font-weight: bold;"></p>
-    `
-},
-
-    references: {
-        title: "References",
-        body: `
-            <ul style="margin-left: 20px; line-height: 1.8;">
-                <li>Gerd Keiser, <em>Optical Fiber Communications</em>, McGraw-Hill Education.</li>
-                <li>John M. Senior, <em>Optical Fiber Communications: Principles and Practice</em>, Pearson.</li>
-            </ul>
-        `
-    },
-    feedback: {
-        title: "Feedback",
-        body: `<p class="experiment-text">Thank you for performing the WDM Virtual Lab experiment. Please share your suggestions to improve this simulation.</p>`
+    if (selectedPage) {
+        selectedPage.classList.add("active");
     }
-};
 
-// for handle the sidebar click
-document.addEventListener("DOMContentLoaded", () => {
-    const menuLinks = document.querySelectorAll(".sidebar ul li a");
-    const contentArea = document.querySelector(".content");
+    if (selectedLink) {
+        selectedLink.classList.add("active");
+    }
 
-    menuLinks.forEach(link => {
-        link.addEventListener("click", (e) => {
-            e.preventDefault();
+    document.getElementById("sidebar").classList.remove("open");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-            // Active  class change
-            menuLinks.forEach(item => item.classList.remove("active"));
-            link.classList.add("active");
-
-            // extrackt the section name (like 'Aim' -> 'aim')
-            const sectionKey = link.textContent.trim().toLowerCase();
-
-            if (labContent[sectionKey]) {
-                contentArea.innerHTML = `
-                    <h1 class="experiment-title">${labContent[sectionKey].title}</h1>
-                    ${labContent[sectionKey].body}
-                `;
-            }
-        });
+navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+        showPage(link.dataset.page);
     });
 });
 
-// Pretest answer check
-function checkPretest() {
-    const selected = document.querySelector('input[name="q1"]:checked');
-    const resultBox = document.getElementById("pretest-result");
-    if (!selected) {
-        resultBox.style.color = "orange";
-        resultBox.textContent = "Please select an option first!";
+document.querySelectorAll("[data-goto]").forEach(button => {
+    button.addEventListener("click", () => {
+        showPage(button.dataset.goto);
+    });
+});
+
+/* MOBILE MENU */
+
+document.getElementById("menuToggle").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.toggle("open");
+});
+
+
+/* =====================================
+   2. PRETEST QUESTIONS
+===================================== */
+
+const pretestData = [
+
+{
+    q: "What is the full form of WDM?",
+    o: [
+        "Wave Data Multiplexing",
+        "Wavelength Division Multiplexing",
+        "Wireless Data Management",
+        "Wave Division Management"
+    ],
+    a: 1
+},
+
+{
+    q: "WDM is mainly used in which type of communication?",
+    o: [
+        "Optical Fiber Communication",
+        "Radio Communication",
+        "Satellite Navigation",
+        "Bluetooth Communication"
+    ],
+    a: 0
+},
+
+{
+    q: "What is the main function of a MUX?",
+    o: [
+        "Separate signals",
+        "Combine optical signals",
+        "Delete signals",
+        "Stop transmission"
+    ],
+    a: 1
+},
+
+{
+    q: "What is the main function of a DEMUX?",
+    o: [
+        "Generate light",
+        "Combine signals",
+        "Separate signals",
+        "Store data"
+    ],
+    a: 2
+},
+
+{
+    q: "Which medium is used to transmit optical signals?",
+    o: [
+        "Copper wire",
+        "Optical fiber",
+        "Plastic sheet",
+        "Radio antenna"
+    ],
+    a: 1
+},
+
+{
+    q: "Wavelength is represented by which symbol?",
+    o: [
+        "Alpha (α)",
+        "Beta (β)",
+        "Lambda (λ)",
+        "Gamma (γ)"
+    ],
+    a: 2
+},
+
+{
+    q: "Wavelength in optical communication is commonly measured in:",
+    o: [
+        "Kilograms",
+        "Seconds",
+        "Nanometres",
+        "Litres"
+    ],
+    a: 2
+},
+
+{
+    q: "Which device separates different wavelengths?",
+    o: [
+        "Multiplexer",
+        "Demultiplexer",
+        "Amplifier",
+        "Modulator"
+    ],
+    a: 1
+},
+
+{
+    q: "What is the main advantage of WDM?",
+    o: [
+        "Reduces communication capacity",
+        "Increases fiber capacity",
+        "Stops data transmission",
+        "Increases cable length only"
+    ],
+    a: 1
+},
+
+{
+    q: "Which of the following is a type of WDM?",
+    o: [
+        "CWDM",
+        "CDMA",
+        "FDMA",
+        "TDMA"
+    ],
+    a: 0
+}
+
+];
+
+
+/* =====================================
+   3. POSTTEST QUESTIONS
+===================================== */
+
+const posttestData = [
+
+{
+    q: "In a WDM system, multiple signals are transmitted using:",
+    o: [
+        "Different frequencies of sound",
+        "Different wavelengths of light",
+        "Different copper wires",
+        "Different batteries"
+    ],
+    a: 1
+},
+
+{
+    q: "Which component combines optical channels?",
+    o: [
+        "DEMUX",
+        "Optical Receiver",
+        "MUX",
+        "Detector"
+    ],
+    a: 2
+},
+
+{
+    q: "Which component is used after the optical fiber at the receiving end?",
+    o: [
+        "Multiplexer",
+        "Demultiplexer",
+        "Transmitter",
+        "Laser source"
+    ],
+    a: 1
+},
+
+{
+    q: "How many wavelengths can be transmitted through a WDM fiber?",
+    o: [
+        "Only one",
+        "Multiple wavelengths",
+        "No wavelengths",
+        "Only two"
+    ],
+    a: 1
+},
+
+{
+    q: "What does CWDM stand for?",
+    o: [
+        "Coarse Wavelength Division Multiplexing",
+        "Common Wave Data Multiplexing",
+        "Central Wavelength Division Management",
+        "Coherent Wave Data Modulation"
+    ],
+    a: 0
+},
+
+{
+    q: "What does DWDM stand for?",
+    o: [
+        "Digital Wave Division Method",
+        "Dense Wavelength Division Multiplexing",
+        "Data Wave Distribution Method",
+        "Direct Wavelength Data Management"
+    ],
+    a: 1
+},
+
+{
+    q: "What is the purpose of optical receivers?",
+    o: [
+        "Generate wavelengths",
+        "Detect optical signals",
+        "Combine wavelengths",
+        "Separate fiber cables"
+    ],
+    a: 1
+},
+
+{
+    q: "Which unit is equal to 10⁻⁹ metre?",
+    o: [
+        "Micrometre",
+        "Millimetre",
+        "Nanometre",
+        "Kilometre"
+    ],
+    a: 2
+},
+
+{
+    q: "Which of the following is an application of WDM?",
+    o: [
+        "Optical communication networks",
+        "Mechanical engines",
+        "Water pumps",
+        "Electric heaters"
+    ],
+    a: 0
+},
+
+{
+    q: "What happens after the DEMUX separates the signals?",
+    o: [
+        "All signals are deleted",
+        "Individual channels reach their respective receivers",
+        "The fiber stops working",
+        "The signals become sound"
+    ],
+    a: 1
+}
+
+];
+
+
+/* =====================================
+   4. QUIZ DISPLAY FUNCTION
+===================================== */
+
+function renderQuiz(containerId, data, prefix) {
+
+    const container = document.getElementById(containerId);
+
+    container.innerHTML = "";
+
+    data.forEach((question, index) => {
+
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.dataset.question = prefix + index;
+
+        let html = `
+            <p class="question-title">
+                Q${index + 1}. ${question.q}
+            </p>
+        `;
+
+        question.o.forEach((option, optionIndex) => {
+
+            const letter = String.fromCharCode(65 + optionIndex);
+
+            html += `
+                <label class="option-label">
+                    <input
+                        type="radio"
+                        name="${prefix}${index}"
+                        value="${optionIndex}"
+                    >
+                    ${letter}. ${option}
+                </label>
+            `;
+        });
+
+        card.innerHTML = html;
+        container.appendChild(card);
+    });
+}
+
+
+/* =====================================
+   5. QUIZ CHECKING FUNCTION
+===================================== */
+
+function gradeQuiz(data, prefix, resultId) {
+
+    let score = 0;
+    let unanswered = 0;
+
+    data.forEach((question, index) => {
+
+        const card = document.querySelector(
+            `[data-question="${prefix}${index}"]`
+        );
+
+        const selected = card.querySelector(
+            `input[name="${prefix}${index}"]:checked`
+        );
+
+        card.classList.remove(
+            "correct-answer",
+            "wrong-answer"
+        );
+
+        if (!selected) {
+            unanswered++;
+            return;
+        }
+
+        if (Number(selected.value) === question.a) {
+            score++;
+            card.classList.add("correct-answer");
+        } else {
+            card.classList.add("wrong-answer");
+        }
+    });
+
+    const result = document.getElementById(resultId);
+
+    if (unanswered > 0) {
+
+        result.textContent =
+            `Please answer all questions. ${unanswered} question(s) remaining.`;
+
+        result.style.color = "#ad6826";
+
+    } else {
+
+        result.textContent =
+            `Your Score: ${score}/${data.length} | ` +
+            `${Math.round(score / data.length * 100)}%`;
+
+        result.style.color =
+            score >= 8 ? "#287d59" : "#ad6826";
+    }
+}
+
+
+/* =====================================
+   6. RESET QUIZ
+===================================== */
+
+function resetQuiz(data, prefix, resultId) {
+
+    data.forEach((question, index) => {
+
+        const card = document.querySelector(
+            `[data-question="${prefix}${index}"]`
+        );
+
+        card.querySelectorAll("input").forEach(input => {
+            input.checked = false;
+        });
+
+        card.classList.remove(
+            "correct-answer",
+            "wrong-answer"
+        );
+    });
+
+    document.getElementById(resultId).textContent = "";
+}
+
+
+/* INITIALIZE BOTH QUIZZES */
+
+renderQuiz("pretestQuestions", pretestData, "pre");
+renderQuiz("posttestQuestions", posttestData, "post");
+
+document.getElementById("submitPretest").addEventListener(
+    "click",
+    () => gradeQuiz(pretestData, "pre", "pretestResult")
+);
+
+document.getElementById("resetPretest").addEventListener(
+    "click",
+    () => resetQuiz(pretestData, "pre", "pretestResult")
+);
+
+document.getElementById("submitPosttest").addEventListener(
+    "click",
+    () => gradeQuiz(posttestData, "post", "posttestResult")
+);
+
+document.getElementById("resetPosttest").addEventListener(
+    "click",
+    () => resetQuiz(posttestData, "post", "posttestResult")
+);
+
+
+/* =====================================
+   7. WDM SIMULATION
+===================================== */
+
+const channelToggles = [
+    ...document.querySelectorAll(".channel-toggle")
+];
+
+const muxButton = document.getElementById("muxButton");
+const demuxButton = document.getElementById("demuxButton");
+
+const muxBlock = document.querySelector(".mux-block");
+const demuxBlock = document.querySelector(".demux-block");
+
+const fiberTrack = document.querySelector(".fiber-track");
+
+const statusPanel = document.getElementById("statusPanel");
+const statusTitle = document.getElementById("statusTitle");
+const statusMessage = document.getElementById("statusMessage");
+
+const observationText = document.getElementById("observationText");
+const outputCount = document.getElementById("outputCount");
+
+const receiverCards = [
+    ...document.querySelectorAll(".receiver-card")
+];
+
+const transmitterLamps = [
+    ...document.querySelectorAll(".laser")
+];
+
+const inputLines = [
+    ...document.querySelectorAll(".input-lines i")
+];
+
+const outputLines = [
+    ...document.querySelectorAll(".output-lines i")
+];
+
+let muxCompleted = false;
+let selectedAtMux = [];
+
+
+/* GET ACTIVE CHANNELS */
+
+function activeChannels() {
+
+    return channelToggles
+        .map((toggle, index) => toggle.checked ? index : -1)
+        .filter(index => index >= 0);
+}
+
+
+/* ACTIVITY LOG */
+
+function logActivity(message) {
+
+    const log = document.getElementById("activityLog");
+
+    const item = document.createElement("li");
+
+    item.textContent = "● " + message;
+
+    log.prepend(item);
+}
+
+
+/* STATUS MESSAGE */
+
+function setStatus(type, title, message) {
+
+    statusPanel.className = "status-panel";
+
+    if (type) {
+        statusPanel.classList.add(type);
+    }
+
+    statusTitle.textContent = title;
+    statusMessage.textContent = message;
+}
+
+
+/* UPDATE TRANSMITTER SOURCES */
+
+function updateSourceDisplay() {
+
+    const active = activeChannels();
+
+    transmitterLamps.forEach((lamp, index) => {
+
+        lamp.style.opacity = active.includes(index) ? "1" : ".3";
+    });
+
+    inputLines.forEach((line, index) => {
+
+        line.classList.toggle(
+            "active",
+            active.includes(index)
+        );
+    });
+
+    if (active.length === 0) {
+
+        setStatus(
+            "error",
+            "No Active Source",
+            "Switch ON at least one optical transmitter."
+        );
+
+    } else if (!muxCompleted) {
+
+        const wavelengths = active.map(
+            i => (1550 + i * 2) + " nm"
+        );
+
+        setStatus(
+            "",
+            "System Ready",
+            `${active.length} channel(s) selected: ${wavelengths.join(", ")}. Click Combine Using MUX.`
+        );
+    }
+}
+
+
+/* CLEAR RECEIVER OUTPUTS */
+
+function clearOutputs() {
+
+    receiverCards.forEach(card => {
+
+        card.classList.remove("recovered");
+
+        card.querySelector(
+            ".receiver-state"
+        ).textContent = "WAITING";
+    });
+
+    outputLines.forEach(line => {
+        line.classList.remove("active");
+    });
+
+    outputCount.textContent = "0 / 3 channels recovered";
+}
+
+
+/* RESET INTERNAL EXPERIMENT STATE */
+
+function invalidateRun() {
+
+    muxCompleted = false;
+    selectedAtMux = [];
+
+    muxBlock.classList.remove("active");
+    demuxBlock.classList.remove("active");
+
+    fiberTrack.classList.remove("transmitting");
+
+    demuxButton.disabled = true;
+
+    clearOutputs();
+
+    updateSourceDisplay();
+
+    observationText.textContent =
+        "Input selection changed. Run MUX again to transmit the selected channels.";
+}
+
+
+/* CHANNEL SWITCHES */
+
+channelToggles.forEach(toggle => {
+
+    toggle.addEventListener("change", () => {
+
+        invalidateRun();
+
+        logActivity(
+            `Source selection updated. ${activeChannels().length} active channel(s).`
+        );
+    });
+});
+
+
+/* =====================================
+   8. MULTIPLEXING OPERATION
+===================================== */
+
+muxButton.addEventListener("click", () => {
+
+    const active = activeChannels();
+
+    if (active.length === 0) {
+
+        setStatus(
+            "error",
+            "MUX Operation Failed",
+            "Turn ON at least one optical source."
+        );
+
+        logActivity("MUX operation failed: No active sources.");
+
         return;
     }
-    if (selected.value === "b") {
-        resultBox.style.color = "green";
-        resultBox.textContent = "Correct! WDM stands for Wavelength Division Multiplexing.";
-    } else {
-        resultBox.style.color = "red";
-        resultBox.textContent = "Incorrect. Try again!";
+
+    selectedAtMux = [...active];
+
+    muxCompleted = true;
+
+    muxBlock.classList.add("active");
+
+    demuxBlock.classList.remove("active");
+
+    fiberTrack.classList.add("transmitting");
+
+    demuxButton.disabled = false;
+
+    clearOutputs();
+
+    const wavelengths = active.map(
+        i => (1550 + i * 2) + " nm"
+    );
+
+    setStatus(
+        "success",
+        "Multiplexing Successful!",
+        `${active.length} wavelength channel(s) have been combined into one optical fiber. Signal transmission is in progress.`
+    );
+
+    observationText.textContent =
+        `MUX Input: ${wavelengths.join(", ")}. All selected wavelength channels are travelling through a single optical fiber.`;
+
+    logActivity(
+        `MUX combined ${wavelengths.join(", ")} into one optical fiber.`
+    );
+});
+
+
+/* =====================================
+   9. DEMULTIPLEXING OPERATION
+===================================== */
+
+demuxButton.addEventListener("click", () => {
+
+    if (!muxCompleted) {
+
+        setStatus(
+            "error",
+            "MUX Step Required",
+            "First combine the optical signals using MUX."
+        );
+
+        return;
     }
-}
 
-// Simulation update
-function updateSimulation() {
-    const c1 = document.getElementById("ch1").checked;
-    const c2 = document.getElementById("ch2").checked;
-    const c3 = document.getElementById("ch3").checked;
-    
-    const fiber = document.getElementById("fiber-channel");
-    const status = document.getElementById("sim-status");
+    if (
+        activeChannels().join(",") !==
+        selectedAtMux.join(",")
+    ) {
 
-    let activeChannels = [];
-    let colors = [];
+        invalidateRun();
 
-    if (c1) { activeChannels.push("λ1 (1550 nm)"); colors.push("red"); }
-    if (c2) { activeChannels.push("λ2 (1552 nm)"); colors.push("green"); }
-    if (c3) { activeChannels.push("λ3 (1554 nm)"); colors.push("blue"); }
+        setStatus(
+            "error",
+            "Input Changed",
+            "Run MUX again before performing DEMUX."
+        );
 
-    const utilization = ((activeChannels.length / 3) * 100).toFixed(1);
-
-    if (activeChannels.length === 0) {
-        fiber.style.background = "#cccccc";
-        status.innerHTML = `Active Channel in Fiber: <strong>None (No Signal)</strong> | Bandwidth Utilization: <strong>0%</strong>`;
-    } else if (colors.length === 1) {
-        fiber.style.background = colors[0];
-        status.innerHTML = `Active Channel in Fiber: <strong>${activeChannels.join(", ")}</strong> | Bandwidth Utilization: <strong>${utilization}%</strong>`;
-    } else {
-        fiber.style.background = `linear-gradient(to right, ${colors.join(", ")})`;
-        status.innerHTML = `Multiplexed Channels in Fiber: <strong>${activeChannels.join(" + ")}</strong> | Bandwidth Utilization: <strong>${utilization}%</strong>`;
+        return;
     }
-}
+
+    demuxBlock.classList.add("active");
+
+    fiberTrack.classList.remove("transmitting");
+
+    selectedAtMux.forEach(index => {
+
+        receiverCards[index].classList.add("recovered");
+
+        receiverCards[index].querySelector(
+            ".receiver-state"
+        ).textContent = "RECOVERED";
+
+        outputLines[index].classList.add("active");
+    });
+
+    outputCount.textContent =
+        `${selectedAtMux.length} / 3 channels recovered`;
+
+    const wavelengths = selectedAtMux.map(
+        i => (1550 + i * 2) + " nm"
+    );
+
+    setStatus(
+        "success",
+        "Demultiplexing Successful!",
+        `The DEMUX has separated the composite signal. ${selectedAtMux.length} channel(s) have reached their corresponding receivers.`
+    );
+
+    observationText.textContent =
+        `Recovered Outputs: ${wavelengths.join(", ")}. The output channels match the active input channels.`;
+
+    logActivity(
+        `DEMUX separated the signal. Recovered: ${wavelengths.join(", ")}.`
+    );
+});
+
+
+/* =====================================
+   10. SELECT ALL CHANNELS
+===================================== */
+
+document.getElementById("selectAll").addEventListener("click", () => {
+
+    channelToggles.forEach(toggle => {
+        toggle.checked = true;
+    });
+
+    invalidateRun();
+
+    logActivity("All three optical sources switched ON.");
+});
+
+
+/* =====================================
+   11. CLEAR ALL CHANNELS
+===================================== */
+
+document.getElementById("clearAll").addEventListener("click", () => {
+
+    channelToggles.forEach(toggle => {
+        toggle.checked = false;
+    });
+
+    invalidateRun();
+
+    logActivity("All optical sources switched OFF.");
+});
+
+
+/* =====================================
+   12. RESET SIMULATION
+===================================== */
+
+document.getElementById("resetSimulation").addEventListener("click", () => {
+
+    channelToggles.forEach(toggle => {
+        toggle.checked = true;
+    });
+
+    invalidateRun();
+
+    document.getElementById("activityLog").innerHTML =
+        "<li>● Experiment reset. All three sources are ON.</li>";
+
+    observationText.textContent =
+        "Experiment reset. Select channels and run MUX and DEMUX.";
+
+    logActivity("Virtual laboratory reset successfully.");
+});
+
+
+/* =====================================
+   13. CLEAR ACTIVITY LOG
+===================================== */
+
+document.getElementById("clearLog").addEventListener("click", () => {
+
+    document.getElementById("activityLog").innerHTML =
+        "<li>Activity log cleared.</li>";
+});
+
+
+/* INITIAL SIMULATION STATE */
+
+updateSourceDisplay();
+
+
+/* =====================================
+   14. FEEDBACK FORM
+===================================== */
+
+document.getElementById("feedbackForm").addEventListener(
+    "submit",
+    event => {
+
+        event.preventDefault();
+
+        const rating = document.getElementById("rating").value;
+
+        const feedback = document.getElementById(
+            "feedbackText"
+        ).value.trim();
+
+        if (!rating || !feedback) {
+            return;
+        }
+
+        document.getElementById("feedbackResult").textContent =
+            "Thank you! Your feedback has been submitted successfully.";
+
+        event.target.reset();
+    }
+);
